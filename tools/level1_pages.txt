@@ -1,0 +1,11 @@
+# Sprite tiles for the level 1 proof of concept, in pages of 256 tiles
+# (page = tile >> 8), made by tools/pages.py from tile logs of MAME runs
+# (attract, title, girl select, level 1 played, its attract demo, its end).
+000 001 002 003 004 005 006 007 008 009 00a 00b 00c 00d 00e 00f
+010 011 012 013 014 015 016 017 018 019 01a 01b 01c 01d 01e 01f
+020 021 022 023 024 025 026 027 028 029 02a 02b 02c 02d 02e 02f
+030 031 032 033 034 035 036 037 100 110 111 112 113 119 11b 11c
+11d 121 127 12a 12f 1a0 1a1 1a2 1a3 400 410 411 412 413 41a 41f
+42a 42b 47c 47d 47e 47f 480 481 482 483 494 495 496 497 49c 49d
+49e 49f 4a0 4a1 4a2 4a3 4a4 4a5 4a6 4a7 4a8 4a9 4aa 4ab 4ac 4ad
+4ae 4af 4b0 4b1 4b2 4b3 600 601 602 603 700 710 711 712 713 714

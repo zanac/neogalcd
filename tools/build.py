@@ -124,6 +124,8 @@ def main():
     # pointer tables in the data
     scan = subprocess.check_output([sys.executable, os.path.join(here, 'ptrscan.py'), tmp, tmp + '.code.pkl'])
     extra = [int(l.split()[0], 16) for l in scan.decode().splitlines()]
+    if os.environ.get('NOSCAN'):
+        extra = []
     xf = os.path.join(here, 'datarefs.txt')           # found at run time
     if os.path.exists(xf):
         extra += [int(l.split()[0], 16) for l in open(xf) if l.strip() and not l.startswith('#')]
@@ -169,7 +171,9 @@ def main():
     prg[0x68:0x6C] = vblank
     files['NEOGAL.PRG'] = bytes(prg[:end])
     files['BANK.PRG'] = bank[SPLIT:OVF_START - 0x200000]
-    # sprites: the pages of tiles in their places, C1/C2 interleaved word by word
+    # sprites: the pages of tiles in their places. The CD's sprite memory takes, for
+    # each pair of bytes of C1 and of C2, C1's two bytes then C2's, each pair the other
+    # way round: C1[1] C1[0] C2[1] C2[0]
     c = [rom('c%d.c%d' % (i, i)) for i in range(1, 9)]
     spr = bytearray(0x400000)
     for p, k in place.items():
@@ -177,9 +181,8 @@ def main():
         c1 = c[2 * pair][t0 * 64:(t0 + 256) * 64]
         c2 = c[2 * pair + 1][t0 * 64:(t0 + 256) * 64]
         d = bytearray(len(c1) * 2)
-        for i in range(0, len(c1), 2):
-            d[2 * i:2 * i + 2] = c1[i:i + 2]
-            d[2 * i + 2:2 * i + 4] = c2[i:i + 2]
+        d[0::4], d[1::4] = c1[1::2], c1[0::2]
+        d[2::4], d[3::4] = c2[1::2], c2[0::2]
         spr[k * 0x8000:(k + 1) * 0x8000] = d
     files['NEOGAL.SPR'] = bytes(spr)
     files['NEOGAL.FIX'] = rom('s1.s1')

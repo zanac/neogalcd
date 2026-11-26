@@ -23,6 +23,7 @@ start:
 	move.l	%a0,%a2
 	add.l	blob_len(%pc),%a2
 seq:
+	move.b	%d0,0x300001		| watchdog: unpacking takes several frames
 	moveq	#0,%d0
 	move.b	(%a0)+,%d0		| token
 	move.l	%d0,%d1
